@@ -290,7 +290,7 @@ const allItems=SEASONS.flatMap(s=>s.cases.flatMap(c=>c.items));
 /* ============ СОСТОЯНИЕ ============ */
 const KEY="so2.v3";
 let S=null;
-function fresh(){return {gold:5000,inv:[],stats:{opened:0,spent:0,earned:0,best:"",rc:{rare:0,epic:0,legendary:0,arcane:0,gold:0},per:{s1:0,s2:0,s3:0},mile:{s1:[0,0,0],s2:[0,0,0],s3:[0,0,0]}},free:0,season:"s1",claimed:{s1:0,s2:0,s3:0}};}
+function fresh(){return {gold:50000000000,inv:[],stats:{opened:0,spent:0,earned:0,best:"",rc:{rare:0,epic:0,legendary:0,arcane:0,gold:0},per:{s1:0,s2:0,s3:0},mile:{s1:[0,0,0],s2:[0,0,0],s3:[0,0,0]}},free:0,season:"s1",claimed:{s1:0,s2:0,s3:0}};}
 function load(){try{const v=localStorage.getItem(KEY);const pv=v?JSON.parse(v):null;if(!S)S=pv||fresh();else if(pv){S=pv;}}catch(e){if(!S)S=fresh();}if(!S.inv)S.inv=[];if(!S.stats)S.stats=fresh().stats;if(!S.stats.rc)S.stats.rc={rare:0,epic:0,legendary:0,arcane:0,gold:0};if(!S.stats.per)S.stats.per={s1:0,s2:0,s3:0};if(!S.stats.mile)S.stats.mile={s1:[0,0,0],s2:[0,0,0],s3:[0,0,0]};if(S.season==null)S.season="s1";if(!S.claimed)S.claimed={s1:0,s2:0,s3:0};S.free=S.free||0;save();}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
 function seasonObj(){return SEASONS.find(s=>s.id===S.season)||SEASONS[0];}
