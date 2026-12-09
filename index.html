@@ -141,35 +141,34 @@ h2{margin:6px 0 6px;font-size:17px;letter-spacing:.2px}
   header{flex-wrap:wrap}.cases{grid-template-columns:1fr}.rgrid{grid-template-columns:repeat(3,1fr)}
   .resArt .av svg{width:64px;height:50px}}
 @media(max-width:360px){.rgrid{grid-template-columns:repeat(2,1fr)}.case ul{grid-template-columns:1fr}.resName{font-size:15px}}
-.wimg{display:block;max-width:100%;height:auto;object-fit:contain}
-.avatar{width:46px;height:36px;flex:0 0 auto;display:grid;place-items:center;opacity:.9}
-.avatar img{width:44px;height:34px;object-fit:contain}
-.tape .cd .v{width:60px;height:78px;display:grid;place-items:center}
-.tape .cd .v img{width:56px;height:74px;object-fit:contain}
-.resArt{height:auto;min-height:152px;display:flex;justify-content:center;align-items:center;margin:4px 0 8px;padding:14px 0 2px}
-.resArt .av img{width:214px;height:auto;max-height:286px;object-fit:contain}
-.resArt .av svg{width:214px;height:auto}
-.clg .it img{width:72px;height:54px;object-fit:contain}
-.case .art img{width:126px;height:94px;object-fit:contain}
-@media(max-width:460px){.resArt .av img{width:168px;height:auto;max-height:220px}.resArt .av svg{width:168px;height:auto}.avatar img{width:38px;height:28px}.tape .cd .v{width:52px;height:68px}.tape .cd .v img{width:48px;height:62px}.clg .it img{width:62px;height:46px}.case .art img{width:108px;height:80px}}
-/* weapon/case image = card background (cover fill), все вкладки */
-.case,.tape .cd,.resArt,.invCard,.clg .it,.case li{position:relative;overflow:hidden}
-.case .art,.tape .cd .v,.resArt .av,.invCard .avatar,.case li .avatar,.clg .it>:first-child{position:absolute;inset:0;width:100%;height:100%;padding:0;margin:0;z-index:0}
-.resArt .av img,.resArt .av svg,.case .art img,.case .art svg,.tape .cd .v img,.tape .cd .v svg,.clg .it img,.clg .it svg,.invCard .avatar img,.invCard .avatar svg,.case li .avatar img,.case li .avatar svg,.wimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
-.avatar,.av{width:auto;height:auto;opacity:.95}
-/* текст поверх фона: z-index + полупрозрачная подложка читаемости */
-.case .glow{z-index:1}
-.case::after,.resArt::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,8,14,.36),rgba(5,8,14,.76));z-index:2;pointer-events:none}
-.case h3,.case .price,.case .acts,.case .hint{position:relative;z-index:4}
-.tape .cd b{position:relative;z-index:2;background:rgba(6,9,16,.64);border-radius:6px;padding:2px 5px;max-width:92px}
-.invCard .inv{position:relative;z-index:2;background:rgba(6,9,16,.6);border-radius:8px;padding:4px 7px}
-.case li .inv{position:relative;z-index:2;background:rgba(6,9,16,.62);border-radius:6px;padding:2px 5px}
-.clg .it b,.clg .it .chk{position:relative;z-index:2}
-.clg .it b{background:rgba(6,9,16,.68);border-radius:6px;padding:2px 3px;margin-top:auto}
-.resCard .resName,.resCard .resSub,.resCard .resPrice,.resCard .resActs{position:relative;z-index:3}
-.resArt{background:rgba(8,12,20,.35)}
-/* svg-силуэты (fallback) тоже растягиваются на карточку */
-.clg .it svg,.case .art svg,.resArt .av svg,.tape .cd .v svg,.invCard .avatar svg,.case li .avatar svg{object-fit:cover}
+/* вертикальные карточки: картинка предмета — потоковый блок сверху (aspect 3/4), текст ниже на панели */
+.wimg{display:block;width:100%;height:100%;object-fit:cover}
+.case .art{display:block;padding:0}
+.case .art img,.case .art svg{width:100%;aspect-ratio:4/5;object-fit:cover}
+.case h3,.case .price,.case .acts,.case .hint{margin-top:6px}
+.tape .cd{flex-direction:column;align-items:center;justify-content:flex-start}
+.tape .cd .v{width:100%;height:120px;display:block;padding:0}
+.tape .cd .v img,.tape .cd .v svg{width:100%;height:100%;aspect-ratio:3/4;object-fit:cover}
+.tape .cd b{margin-top:3px;font-size:10px;max-width:92px}
+.resArt{display:block;padding:8px 0 4px;min-height:auto}
+.resArt .av{display:block;text-align:center}
+.resArt .av img,.resArt .av svg{width:min(72%,264px);aspect-ratio:3/4;object-fit:cover;height:auto;max-height:none}
+.invCard{flex-direction:row;align-items:stretch}
+.invCard .avatar{position:static;width:30%;height:auto;align-self:stretch;opacity:1;display:block}
+.invCard .avatar img,.invCard .avatar svg{width:100%;height:100%;aspect-ratio:3/4;object-fit:cover;border-radius:8px}
+.invCard .inv{flex:1 1 auto;min-width:0}
+.clg .it{aspect-ratio:3/4;padding:6px 6px 22px;justify-content:flex-end;align-items:center}
+.clg .it img,.clg .it svg{width:100%;height:70%;object-fit:cover;border-radius:8px}
+.clg .it b{margin-top:auto;font-size:9px;background:none;padding:0;max-width:100%}
+.clg .it .chk{margin-bottom:4px}
+.case ul{grid-template-columns:repeat(2,1fr)}
+.case li{flex-direction:column;align-items:center;text-align:center;padding:7px 5px;gap:3px}
+.case li .avatar{width:56px;height:74px;display:block;opacity:1;flex:0 0 auto}
+.case li .avatar img,.case li .avatar svg{width:56px;height:74px;object-fit:cover;border-radius:6px}
+.case li .inv{flex:0 0 auto;text-align:center;min-width:92px}
+@media(max-width:460px){.case .art img,.case .art svg{aspect-ratio:4/5}.resArt .av img,.resArt .av svg{width:min(70%,176px)}.invCard .avatar{width:26%}.tape .cd .v{height:96px}.clg .it{aspect-ratio:3/4}.case li .avatar{width:46px;height:60px}.case li .avatar img,.case li .avatar svg{width:46px;height:60px}}
+@media(max-width:360px){.case .art img,.case .art svg{aspect-ratio:4/5}.case li{flex-direction:column}}
+/* weapon/case image = vertical card block (top, aspect 3/4), text below — all tabs */
 </style>
 </head>
 <body>
