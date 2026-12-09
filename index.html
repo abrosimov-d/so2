@@ -141,49 +141,33 @@ h2{margin:6px 0 6px;font-size:17px;letter-spacing:.2px}
   header{flex-wrap:wrap}.cases{grid-template-columns:1fr}.rgrid{grid-template-columns:repeat(3,1fr)}
   .resArt .av svg{width:64px;height:50px}}
 @media(max-width:360px){.rgrid{grid-template-columns:repeat(2,1fr)}.case ul{grid-template-columns:1fr}.resName{font-size:15px}}
-/* вертикальные карточки: картинка предмета — потоковый блок сверху (aspect 3/4), текст ниже на панели */
-.wimg{display:block;width:100%;height:100%;object-fit:cover}
+/* reset: карточки строятся от размера изображения. картинка — обычный блок на всю ширину (height:auto),
+   текст ниже в потоке. без absolute/aspect-ratio/оверлеев/свечений/блика */
+.wimg{display:block;width:100%;height:auto;object-fit:contain}
 .case .art{display:block;padding:0}
-.case .art img,.case .art svg{width:100%;aspect-ratio:4/5;object-fit:cover}
-.case h3,.case .price,.case .acts,.case .hint{margin-top:6px}
-.tape .cd{flex-direction:column;align-items:center;justify-content:flex-start}
-.tape .cd .v{width:100%;height:120px;display:block;padding:0}
-.tape .cd .v img,.tape .cd .v svg{width:100%;height:100%;aspect-ratio:3/4;object-fit:cover}
-.tape .cd b{margin-top:3px;font-size:10px;max-width:92px}
-.resArt{display:block;padding:8px 0 4px;min-height:auto}
+.case .art img,.case .art svg{width:100%;height:auto;object-fit:contain}
+.resArt{display:block;min-height:auto;padding:6px 0 2px}
 .resArt .av{display:block;text-align:center}
-.resArt .av img,.resArt .av svg{width:min(72%,264px);aspect-ratio:3/4;object-fit:cover;height:auto;max-height:none}
-.invCard{flex-direction:column;align-items:stretch}
-.invCard .avatar{position:static;width:100%;height:auto;align-self:auto;opacity:1;display:block;aspect-ratio:4/5}
-.invCard .avatar img,.invCard .avatar svg{width:100%;height:100%;aspect-ratio:4/5;object-fit:cover;border-radius:8px}
+.resArt .av img,.resArt .av svg{width:min(72%,300px);height:auto;object-fit:contain}
+.tape .cd{flex-direction:column;align-items:center;justify-content:center}
+.tape .cd .v{width:100%;height:auto;display:block;padding:0}
+.tape .cd .v img,.tape .cd .v svg{width:100%;height:auto;object-fit:contain}
+.tape .cd b{margin-top:4px;font-size:10px}
+.avatar{width:auto;height:auto;opacity:1;display:block}
+.avatar img,.avatar svg{width:100%;height:auto;object-fit:contain}
+.invCard{flex-direction:column;align-items:stretch;gap:5px}
+.invCard .avatar{width:100%;aspect-ratio:auto;align-self:auto}
 .invCard .inv{flex:0 0 auto;width:100%}
-/* обводка цвета редкости на карточках предметов (все вкладки) */
-.invCard.r,.invCard.e,.invCard.l,.invCard.a,.invCard.g,.it.r,.it.e,.it.l,.it.a,.it.g,.cd.r,.cd.e,.cd.l,.cd.a,.cd.g,.case li.r,.case li.e,.case li.l,.case li.a,.case li.g,.resCard.r,.resCard.e,.resCard.l,.resCard.a,.resCard.g{border-color:var(--line);transition:border-color .15s,box-shadow .15s}
-.invCard.r,.it.r,.cd.r{border-color:var(--rare)!important;box-shadow:0 0 0 1px rgba(75,105,255,.4),inset 0 0 10px rgba(75,105,255,.16)}
-.invCard.e,.it.e,.cd.e{border-color:var(--epic)!important;box-shadow:0 0 0 1px rgba(136,71,255,.4),inset 0 0 10px rgba(136,71,255,.16)}
-.invCard.l,.it.l,.cd.l{border-color:var(--legendary)!important;box-shadow:0 0 0 1px rgba(211,44,230,.45),inset 0 0 10px rgba(211,44,230,.16)}
-.invCard.a,.it.a,.cd.a{border-color:var(--arcane)!important;box-shadow:0 0 0 1px rgba(235,75,75,.45),inset 0 0 12px rgba(235,75,75,.18)}
-.invCard.g,.it.g,.cd.g{border-color:var(--gold)!important;box-shadow:0 0 0 1px rgba(255,215,0,.55),inset 0 0 12px rgba(255,215,0,.22)}
-/* аркан — пульсирующая подсветка */
-@keyframes arcPulse{0%,100%{box-shadow:0 0 6px rgba(235,75,75,.28),0 0 0 1px rgba(235,75,75,.45)}50%{box-shadow:0 0 18px rgba(235,75,75,.65),0 0 34px rgba(235,75,75,.35),0 0 0 1px rgba(255,130,130,.7)}}
-.invCard.a,.it.a,.cd.a,.case li.a,.resCard.a{animation:arcPulse 2.2s ease-in-out infinite}
-/* золото — блестящее: бегущий блик + мерцание */
-@keyframes goldShine{0%{background-position:-320% 0}100%{background-position:320% 0}}
-@keyframes goldGlint{0%,100%{opacity:.55}45%{opacity:1}60%{opacity:.85}}
-.invCard.g,.it.g,.cd.g,.case li.g,.resCard.g{border-color:var(--gold);background-image:linear-gradient(120deg,rgba(255,215,0,.20),rgba(255,215,0,.03) 38%,rgba(255,224,120,.16));background-size:320% 100%;animation:goldShine 3.6s linear infinite,goldGlint 1.8s ease-in-out infinite alternate;border-radius:inherit}
-.resCard.g{animation:goldIn .6s ease,goldShine 3.6s linear 1.2s infinite,goldGlint 1.8s ease-in-out 1.2s infinite alternate}
-.clg .it{aspect-ratio:3/4;padding:6px 6px 22px;justify-content:flex-end;align-items:center}
-.clg .it img,.clg .it svg{width:100%;height:70%;object-fit:cover;border-radius:8px}
-.clg .it b{margin-top:auto;font-size:9px;background:none;padding:0;max-width:100%}
-.clg .it .chk{margin-bottom:4px}
+.clg .it{aspect-ratio:auto;display:block;padding:6px 6px 20px;justify-content:flex-start}
+.clg .it img,.clg .it svg{width:100%;height:auto;object-fit:contain;border-radius:0}
+.clg .it b{font-size:9px;margin-top:6px;background:none;padding:0;text-align:center;display:block}
+.clg .it .chk{margin:0 0 6px}
 .case ul{grid-template-columns:repeat(2,1fr)}
-.case li{flex-direction:column;align-items:center;text-align:center;padding:7px 5px;gap:3px}
-.case li .avatar{width:56px;height:74px;display:block;opacity:1;flex:0 0 auto}
-.case li .avatar img,.case li .avatar svg{width:56px;height:74px;object-fit:cover;border-radius:6px}
-.case li .inv{flex:0 0 auto;text-align:center;min-width:92px}
-@media(max-width:460px){.case .art img,.case .art svg{aspect-ratio:4/5}.resArt .av img,.resArt .av svg{width:min(70%,176px)}.invCard .avatar{width:100%}.tape .cd .v{height:96px}.clg .it{aspect-ratio:3/4}.case li .avatar{width:46px;height:60px}.case li .avatar img,.case li .avatar svg{width:46px;height:60px}}
-@media(max-width:360px){.case .art img,.case .art svg{aspect-ratio:4/5}.case li{flex-direction:column}}
-/* weapon/case image = vertical card block (top, aspect 3/4), text below — all tabs */
+.case li{flex-direction:column;align-items:center;text-align:center;padding:7px 5px;gap:4px}
+.case li .avatar{width:60px;height:auto;display:block}
+.case li .avatar img,.case li .avatar svg{width:60px;height:auto;object-fit:cover;border-radius:0}
+.case li .inv{width:100%;text-align:center;flex:0 0 auto}
+@media(max-width:460px){.case .art img,.case .art svg{width:100%;height:auto}.resArt .av img,.resArt .av svg{width:min(70%,180px)}.invCard .avatar{width:100%}.tape .cd .v{width:100%;height:auto}.clg .it{aspect-ratio:auto}.case li .avatar{width:50px}.case li .avatar img,.case li .avatar svg{width:50px;height:auto}}
 </style>
 </head>
 <body>
