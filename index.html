@@ -152,6 +152,24 @@ h2{margin:6px 0 6px;font-size:17px;letter-spacing:.2px}
 .clg .it img{width:72px;height:54px;object-fit:contain}
 .case .art img{width:126px;height:94px;object-fit:contain}
 @media(max-width:460px){.resArt .av img{width:168px;height:auto;max-height:220px}.resArt .av svg{width:168px;height:auto}.avatar img{width:38px;height:28px}.tape .cd .v{width:52px;height:68px}.tape .cd .v img{width:48px;height:62px}.clg .it img{width:62px;height:46px}.case .art img{width:108px;height:80px}}
+/* weapon/case image = card background (cover fill), все вкладки */
+.case,.tape .cd,.resArt,.invCard,.clg .it,.case li{position:relative;overflow:hidden}
+.case .art,.tape .cd .v,.resArt .av,.invCard .avatar,.case li .avatar,.clg .it>:first-child{position:absolute;inset:0;width:100%;height:100%;padding:0;margin:0;z-index:0}
+.resArt .av img,.resArt .av svg,.case .art img,.case .art svg,.tape .cd .v img,.tape .cd .v svg,.clg .it img,.clg .it svg,.invCard .avatar img,.invCard .avatar svg,.case li .avatar img,.case li .avatar svg,.wimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.avatar,.av{width:auto;height:auto;opacity:.95}
+/* текст поверх фона: z-index + полупрозрачная подложка читаемости */
+.case .glow{z-index:1}
+.case::after,.resArt::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,8,14,.36),rgba(5,8,14,.76));z-index:2;pointer-events:none}
+.case h3,.case .price,.case .acts,.case .hint{position:relative;z-index:4}
+.tape .cd b{position:relative;z-index:2;background:rgba(6,9,16,.64);border-radius:6px;padding:2px 5px;max-width:92px}
+.invCard .inv{position:relative;z-index:2;background:rgba(6,9,16,.6);border-radius:8px;padding:4px 7px}
+.case li .inv{position:relative;z-index:2;background:rgba(6,9,16,.62);border-radius:6px;padding:2px 5px}
+.clg .it b,.clg .it .chk{position:relative;z-index:2}
+.clg .it b{background:rgba(6,9,16,.68);border-radius:6px;padding:2px 3px;margin-top:auto}
+.resCard .resName,.resCard .resSub,.resCard .resPrice,.resCard .resActs{position:relative;z-index:3}
+.resArt{background:rgba(8,12,20,.35)}
+/* svg-силуэты (fallback) тоже растягиваются на карточку */
+.clg .it svg,.case .art svg,.resArt .av svg,.tape .cd .v svg,.invCard .avatar svg,.case li .avatar svg{object-fit:cover}
 </style>
 </head>
 <body>
