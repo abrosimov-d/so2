@@ -153,10 +153,25 @@ h2{margin:6px 0 6px;font-size:17px;letter-spacing:.2px}
 .resArt{display:block;padding:8px 0 4px;min-height:auto}
 .resArt .av{display:block;text-align:center}
 .resArt .av img,.resArt .av svg{width:min(72%,264px);aspect-ratio:3/4;object-fit:cover;height:auto;max-height:none}
-.invCard{flex-direction:row;align-items:stretch}
-.invCard .avatar{position:static;width:30%;height:auto;align-self:stretch;opacity:1;display:block}
-.invCard .avatar img,.invCard .avatar svg{width:100%;height:100%;aspect-ratio:3/4;object-fit:cover;border-radius:8px}
-.invCard .inv{flex:1 1 auto;min-width:0}
+.invCard{flex-direction:column;align-items:stretch}
+.invCard .avatar{position:static;width:100%;height:auto;align-self:auto;opacity:1;display:block;aspect-ratio:4/5}
+.invCard .avatar img,.invCard .avatar svg{width:100%;height:100%;aspect-ratio:4/5;object-fit:cover;border-radius:8px}
+.invCard .inv{flex:0 0 auto;width:100%}
+/* обводка цвета редкости на карточках предметов (все вкладки) */
+.invCard.r,.invCard.e,.invCard.l,.invCard.a,.invCard.g,.it.r,.it.e,.it.l,.it.a,.it.g,.cd.r,.cd.e,.cd.l,.cd.a,.cd.g,.case li.r,.case li.e,.case li.l,.case li.a,.case li.g,.resCard.r,.resCard.e,.resCard.l,.resCard.a,.resCard.g{border-color:var(--line);transition:border-color .15s,box-shadow .15s}
+.invCard.r,.it.r,.cd.r{border-color:var(--rare)!important;box-shadow:0 0 0 1px rgba(75,105,255,.4),inset 0 0 10px rgba(75,105,255,.16)}
+.invCard.e,.it.e,.cd.e{border-color:var(--epic)!important;box-shadow:0 0 0 1px rgba(136,71,255,.4),inset 0 0 10px rgba(136,71,255,.16)}
+.invCard.l,.it.l,.cd.l{border-color:var(--legendary)!important;box-shadow:0 0 0 1px rgba(211,44,230,.45),inset 0 0 10px rgba(211,44,230,.16)}
+.invCard.a,.it.a,.cd.a{border-color:var(--arcane)!important;box-shadow:0 0 0 1px rgba(235,75,75,.45),inset 0 0 12px rgba(235,75,75,.18)}
+.invCard.g,.it.g,.cd.g{border-color:var(--gold)!important;box-shadow:0 0 0 1px rgba(255,215,0,.55),inset 0 0 12px rgba(255,215,0,.22)}
+/* аркан — пульсирующая подсветка */
+@keyframes arcPulse{0%,100%{box-shadow:0 0 6px rgba(235,75,75,.28),0 0 0 1px rgba(235,75,75,.45)}50%{box-shadow:0 0 18px rgba(235,75,75,.65),0 0 34px rgba(235,75,75,.35),0 0 0 1px rgba(255,130,130,.7)}}
+.invCard.a,.it.a,.cd.a,.case li.a,.resCard.a{animation:arcPulse 2.2s ease-in-out infinite}
+/* золото — блестящее: бегущий блик + мерцание */
+@keyframes goldShine{0%{background-position:-320% 0}100%{background-position:320% 0}}
+@keyframes goldGlint{0%,100%{opacity:.55}45%{opacity:1}60%{opacity:.85}}
+.invCard.g,.it.g,.cd.g,.case li.g,.resCard.g{border-color:var(--gold);background-image:linear-gradient(120deg,rgba(255,215,0,.20),rgba(255,215,0,.03) 38%,rgba(255,224,120,.16));background-size:320% 100%;animation:goldShine 3.6s linear infinite,goldGlint 1.8s ease-in-out infinite alternate;border-radius:inherit}
+.resCard.g{animation:goldIn .6s ease,goldShine 3.6s linear 1.2s infinite,goldGlint 1.8s ease-in-out 1.2s infinite alternate}
 .clg .it{aspect-ratio:3/4;padding:6px 6px 22px;justify-content:flex-end;align-items:center}
 .clg .it img,.clg .it svg{width:100%;height:70%;object-fit:cover;border-radius:8px}
 .clg .it b{margin-top:auto;font-size:9px;background:none;padding:0;max-width:100%}
@@ -166,7 +181,7 @@ h2{margin:6px 0 6px;font-size:17px;letter-spacing:.2px}
 .case li .avatar{width:56px;height:74px;display:block;opacity:1;flex:0 0 auto}
 .case li .avatar img,.case li .avatar svg{width:56px;height:74px;object-fit:cover;border-radius:6px}
 .case li .inv{flex:0 0 auto;text-align:center;min-width:92px}
-@media(max-width:460px){.case .art img,.case .art svg{aspect-ratio:4/5}.resArt .av img,.resArt .av svg{width:min(70%,176px)}.invCard .avatar{width:26%}.tape .cd .v{height:96px}.clg .it{aspect-ratio:3/4}.case li .avatar{width:46px;height:60px}.case li .avatar img,.case li .avatar svg{width:46px;height:60px}}
+@media(max-width:460px){.case .art img,.case .art svg{aspect-ratio:4/5}.resArt .av img,.resArt .av svg{width:min(70%,176px)}.invCard .avatar{width:100%}.tape .cd .v{height:96px}.clg .it{aspect-ratio:3/4}.case li .avatar{width:46px;height:60px}.case li .avatar img,.case li .avatar svg{width:46px;height:60px}}
 @media(max-width:360px){.case .art img,.case .art svg{aspect-ratio:4/5}.case li{flex-direction:column}}
 /* weapon/case image = vertical card block (top, aspect 3/4), text below — all tabs */
 </style>
@@ -453,7 +468,7 @@ function openCase(id){
   const vw=$("#tapeViewport");const cw=66;const P=vw.clientWidth/2||260;
   const tape=$("#tape");tape.innerHTML="";const pool=cs.items.slice();
   for(let i=0;i<N;i++){const it=i===WIDX?d.item:pool[Math.floor(Math.random()*pool.length)];
-    const cd=document.createElement("div");cd.className="cd"+(i===WIDX?" winner":"");cd.innerHTML=`<div class="v">${art(it.weap,it.kind,it.c)}</div><b>${esc(it.weap)} «${esc(it.skin)}»</b>`;tape.appendChild(cd);}
+    const cd=document.createElement("div");cd.className="cd "+(it.r||"rare")+(i===WIDX?" winner":"");cd.innerHTML=`<div class="v">${art(it.weap,it.kind,it.c)}</div><b>${esc(it.weap)} «${esc(it.skin)}»</b>`;tape.appendChild(cd);}
   const off=(Math.random()*2-1)*.35;
   const winnerCenter=WIDX*cw+cw/2+off*cw;
   const TxF=P-winnerCenter;const scroll=3400+Math.random()*400;const Tx0=TxF+scroll;
@@ -477,7 +492,7 @@ function frameDone(d){rafId=null;busy=false;const rl=$("#rl");rl.classList.remov
 
 /* ============ РЕЗУЛЬТАТ ============ */
 let curRes=null;
-function showResult(d){$("#resCard").classList.toggle("gold",d.item.r==="gold");
+function showResult(d){$("#resCard").className="resCard "+(d.item.r||"rare")+(d.item.r==="gold"?" gold":"");
   $("#resArt").innerHTML=`<div class="av">${art(d.item.weap,d.item.kind,d.item.c)}</div>`;
   $("#resName").textContent=d.item.weap+" «"+d.item.skin+"»"+(d.st?" · StatTrack":"");
   $("#resSub").textContent=RAR[d.item.r].n+" · шанс "+RAR[d.item.r].ch+"%"+(d.st?" (×1,5)":"");
@@ -508,7 +523,7 @@ function renderInventory(){const g=$("#invGrid");g.innerHTML="";
   list.sort((a,b)=>{if(sort==="new")return b.ts-a.ts;if(sort==="expensive")return b.price-a.price;return rarityRank(b.r)-rarityRank(a.r);});
   $("#invCount").textContent=list.length;
   $("#invWorth").textContent=list.reduce((a,x)=>a+x.price,0).toLocaleString("ru-RU");
-  g.innerHTML=list.map(x=>`<div class="invCard" data-ts="${x.ts}"><div class="avatar">${art(x.weap,x.kind,x.c||rTint(x.r))}</div><div class="inv"><b class="${x.r}">${esc(x.weap)} «${esc(x.skin)}»${x.st?" <span class=statTrack>StatTrk</span>":""}</b><small>${esc(x.rn?x.rn:RAR[x.r].n)} · ${money(x.price)}</small></div>
+  g.innerHTML=list.map(x=>`<div class="invCard ${x.r}" data-ts="${x.ts}"><div class="avatar">${art(x.weap,x.kind,x.c||rTint(x.r))}</div><div class="inv"><b class="${x.r}">${esc(x.weap)} «${esc(x.skin)}»${x.st?" <span class=statTrack>StatTrk</span>":""}</b><small>${esc(x.rn?x.rn:RAR[x.r].n)} · ${money(x.price)}</small></div>
     <button class="btn alt sell1" data-st="${x.ts}" style="font-size:11px;padding:5px 9px">Продать</button></div>`).join("");
   g.querySelectorAll(".sell1").forEach(async b=>{b.onclick=async()=>{
     const ts=Number(b.dataset.ts);const it=S.inv.find(x=>x.ts===ts);if(!it)return;
@@ -523,7 +538,7 @@ function renderCollBody(){const s=seasonObj();const box=$("#collBody");box.inner
   const owned=new Set(S.inv.map(x=>x.iid));const got=ids.filter(i=>owned.has(i)).length;
   const d=document.createElement("div");d.className="coll";
   d.innerHTML=`<h3>${esc(seasonLabel(s))}<span class="prog">${got}/${ids.length}</span></h3>
-    <div class="clg">${s.cases.flatMap(c=>c.items).map(i=>`<div class="it ${owned.has(i.id)?"on":"off"}"><span class="chk">${owned.has(i.id)?"✓":""}</span>${art(i.weap,i.kind,i.c)}<b>${esc(i.weap)} «${esc(i.skin)}»</b></div>`).join("")}</div>
+    <div class="clg">${s.cases.flatMap(c=>c.items).map(i=>`<div class="it ${i.r} ${owned.has(i.id)?"on":"off"}"><span class="chk">${owned.has(i.id)?"✓":""}</span>${art(i.weap,i.kind,i.c)}<b>${esc(i.weap)} «${esc(i.skin)}»</b></div>`).join("")}</div>
     <button class="btn claim" id="claimCol" ${S.claimed[s.id]||got<ids.length?"disabled":""}>${S.claimed[s.id]?"Награда получена ✓":"Награда: +2000 ⛁ за полную коллекцию"}</button>`;
   box.appendChild(d);
   $("#claimCol").onclick=()=>{if(got<ids.length){sErr();toast("Собрано только "+got+"/"+ids.length,false);return;}
