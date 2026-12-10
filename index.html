@@ -266,7 +266,7 @@ const SVG2={gun:'<svg viewBox="0 0 40 30"><polygon points="28,4 34,6 33,24 26,26
   coin:'<svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#ffe9a8" stroke="#b98a2e" stroke-width="2"/><circle cx="12" cy="12" r="5" stroke="#b98a2e" stroke-width="1.4"/></svg>'};
 const rTint=r=>RAR[r].c;
 function svg(kind,color){const t=SVG2[kind]||SVG2.gun;return color?t.replace(/currentColor/g,color):t;}
-const WIMG={"AKR":"img/akr.jpg","M4":"img/m4.jpg","MP5":"img/mp5.jpg","P90":"img/p90.jpg","SM1014":"img/sm1014.jpg","AWM":"img/awm.jpg","Керамбит":"img/kerambit.jpg","Бабочка":"img/babochka.jpg","Штык-нож":"img/shtyk.jpg","Танто":"img/tanto.jpg","Кукри":"img/kukri.jpg","Перчатки":"img/gloves.jpg"};
+const WIMG={"AKR":"img/akr.jpg","M4":"img/m4.jpg","M16":"img/m16.jpg","FabM":"img/fabm.jpg","MP5":"img/mp5.jpg","P90":"img/p90.jpg","SM1014":"img/sm1014.jpg","USP":"img/usp.jpg","Deagle":"img/deagle.jpg","AWM":"img/awm.jpg","Керамбит":"img/kerambit.jpg","Бабочка":"img/babochka.jpg","Штык-нож":"img/shtyk.jpg","Танто":"img/tanto.jpg","Кукри":"img/kukri.jpg","Перчатки":"img/gloves.jpg"};
 const KIMG={gun:"img/akr.jpg",knife:"img/kerambit.jpg",gloves:"img/gloves.jpg"};
 const CIMG={s1a:"img/s1a.jpg",s1b:"img/s1b.jpg",s2a:"img/s2a.jpg",s2b:"img/s2b.jpg",s3a:"img/s3a.jpg",s3b:"img/s3b.jpg",free:"img/free.jpg"};
 function art(weap,kind,color){const f=WIMG[weap]||KIMG[kind];return f?`<img class="wimg" src="${f}">`:svg(kind,color);}
